@@ -1,0 +1,44 @@
+@import './ide.theme.css';
+@import './ide.layout.css';
+@import './ide.menus.css';
+@import './ide.tabs.css';
+@import './ide.modals.css';
+@import './ide.panels.explorer.css';
+@import './ide.panels.terminal.css';
+@import './ide.panels.ai.css';
+@import './ide.projects.css';
+@import './ide.utilities.css';
+
+/* Status Bar */
+.editor-statusbar {
+  height: 24px;
+  background-color: var(--status-bar-bg);
+  color: var(--status-bar-text);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  font-size: 11px;
+  border-top: 1px solid var(--panel-border);
+  z-index: 5;
+}
+
+.statusbar-left,
+.statusbar-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.statusbar-item {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  cursor: pointer;
+  padding: 0 4px;
+  border-radius: 2px;
+}
+
+.statusbar-item:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}

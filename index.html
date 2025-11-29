@@ -1,0 +1,311 @@
+<!--
+
+                        ████████████████                        
+                    ████████████████████████                    
+                 ██████████████████████████████                 
+               ██████████████████████████████████               
+             ██████████████████████████████████████             
+            ███████████████████  ███████████████████            
+           ███████████████████    ███████████████████           
+          ████████████████████    ████████████████████          
+         ████████████████████      ████████████████████         
+         ████████████████████      ████████████████████         
+         ████████                                               
+        ██████████                                              
+        ████████████                                            
+        ███████████████                                         
+         █████████████████                                      
+         ████████████████              ████████████████         
+         ████████████████              ████████████████         
+          ██████████████       ██       ██████████████          
+           ████████████     ████████     ████████████           
+            ███████████   ████████████   ███████████            
+             ██████████████████████████████████████             
+               ██████████████████████████████████               
+                 ██████████████████████████████                 
+                    ████████████████████████                    
+                        ████████████████                        
+
+ -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cosmo</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="styles/ide.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <link rel="stylesheet" href="styles/vendor/codemirror/codemirror.min.css">
+    <link rel="stylesheet" href="styles/vendor/codemirror/theme-dracula.min.css">
+</head>
+<body class="dark-theme">
+
+<!-- Top Menu Bar (global, spans full width) -->
+<div class="menu-bar" id="menu-bar">
+    <div class="menu">
+        <button class="menu-item" data-menu="file">File</button>
+        <div class="menu-dropdown" data-dropdown="file">
+            <div class="menu-command" data-action="file-open-projects-folder">Open Projects Folder…</div>
+            <div class="menu-command" data-action="file-new-project">New Project…</div>
+            <div class="menu-command" data-action="file-open-project">Open Project…</div>
+            <div class="menu-separator"></div>
+            <div class="menu-command" data-action="file-save">Save</div>
+            <div class="menu-command" data-action="file-save-all">Save All</div>
+            <div class="menu-separator"></div>
+            <div class="menu-command" data-action="file-close-project">Close Project</div>
+            <div class="menu-command" data-action="file-change-projects-folder">Change Projects Folder…</div>
+        </div>
+    </div>
+    <div class="menu">
+        <button class="menu-item" data-menu="edit">Edit</button>
+        <div class="menu-dropdown" data-dropdown="edit">
+            <div class="menu-command" data-action="edit-undo">Undo</div>
+            <div class="menu-command" data-action="edit-redo">Redo</div>
+            <div class="menu-separator"></div>
+            <div class="menu-command" data-action="edit-cut">Cut</div>
+            <div class="menu-command" data-action="edit-copy">Copy</div>
+            <div class="menu-command" data-action="edit-paste">Paste</div>
+        </div>
+    </div>
+    <div class="menu">
+        <button class="menu-item" data-menu="view">View</button>
+        <div class="menu-dropdown" data-dropdown="view">
+            <div class="menu-command" data-action="view-toggle-sidebar">Toggle Sidebar</div>
+            <div class="menu-command" data-action="view-toggle-terminal">Toggle Terminal</div>
+            <div class="menu-command" data-action="view-toggle-ai">Toggle AI Panel</div>
+        </div>
+    </div>
+    <div class="menu">
+        <button class="menu-item" data-menu="help">Help</button>
+        <div class="menu-dropdown" data-dropdown="help">
+            <div class="menu-command" data-action="help-about">About Cosmo…</div>
+        </div>
+    </div>
+</div>
+
+<div class="app-container">
+    <!-- Activity Bar -->
+    <div class="activity-bar">
+        <div class="activity-bar-actions">
+            <button class="activity-bar-item active" data-view="explorer" title="Explorer">
+                <span class="material-symbols-rounded">folder</span>
+            </button>
+            <button class="activity-bar-item" data-view="search" title="Search">
+                <span class="material-symbols-rounded">search</span>
+            </button>
+            <button class="activity-bar-item" data-view="git" title="Source Control">
+                <span class="material-symbols-rounded">source_notes</span>
+            </button>
+            <button class="activity-bar-item" data-view="debug" title="Run and Debug">
+                <span class="material-symbols-rounded">bug_report</span>
+            </button>
+            <button class="activity-bar-item" data-view="extensions" title="Extensions">
+                <span class="material-symbols-rounded">extension</span>
+            </button>
+        </div>
+        <div class="activity-bar-footer">
+            <button class="activity-bar-item" id="ai-assistant-btn" title="Cosmo AI Assistant">
+                <span class="material-symbols-rounded">smart_toy</span>
+            </button>
+            <button class="activity-bar-item" id="settings-btn" title="Settings">
+                <span class="material-symbols-rounded">settings</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-title">EXPLORER</div>
+            <div class="sidebar-actions">
+                <button class="icon-button" id="new-file-btn" title="New File">
+                    <span class="material-symbols-rounded">add</span>
+                </button>
+                <button class="icon-button" id="new-folder-btn" title="New Folder">
+                    <span class="material-symbols-rounded">create_new_folder</span>
+                </button>
+                <button class="icon-button" id="refresh-explorer" title="Refresh">
+                    <span class="material-symbols-rounded">refresh</span>
+                </button>
+            </div>
+        </div>
+        
+        <div class="file-explorer" id="file-explorer">
+            <!-- File tree will be populated here -->
+        </div>
+    </div>
+
+    <!-- Editor Area -->
+    <div class="editor-container">
+        <!-- Editor Tabs -->
+        <div class="editor-tabs" id="editor-tabs">
+            <!-- Tabs will be added here -->
+        </div>
+        
+        <!-- Editor Content -->
+        <div class="editor-content">
+            <!-- Main View (Projects screen and other non-editor views render here) -->
+            <div id="main-view" class="main-view"></div>
+            <div class="editor-wrapper">
+                <div id="editor" class="code-editor"></div>
+                <div class="editor-statusbar">
+                    <div class="statusbar-left">
+                        <span class="statusbar-item">Ln 1, Col 1</span>
+                        <span class="statusbar-item">Spaces: 4</span>
+                        <span class="statusbar-item">UTF-8</span>
+                        <span class="statusbar-item">LF</span>
+                    </div>
+                    <div class="statusbar-right">
+                        <span class="statusbar-item">JavaScript</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Terminal -->
+            <div class="terminal-container" id="terminal-container">
+                <div class="terminal-header">
+                    <span class="terminal-title">TERMINAL</span>
+                    <div class="terminal-actions">
+                        <button class="icon-button" id="clear-terminal" title="Clear">
+                            <span class="material-symbols-rounded">delete_sweep</span>
+                        </button>
+                        <button class="icon-button" id="toggle-terminal" title="Toggle Terminal">
+                            <span class="material-symbols-rounded">keyboard_arrow_up</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="terminal-content" id="terminal">
+                    <!-- Terminal output will be displayed here -->
+                    <div class="terminal-line">Cosmo IDE v1.0.0</div>
+                    <div class="terminal-line">Type 'help' for available commands</div>
+                    <div class="terminal-line">$ <span class="terminal-input" id="terminal-input" contenteditable="true"></span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Assistant Panel -->
+    <div class="ai-panel" id="ai-panel">
+        <div class="ai-panel-header">
+            <div class="ai-panel-title">Cosmo AI Assistant</div>
+            <div class="ai-panel-actions">
+                <button class="icon-button" id="clear-chat-btn" title="Clear Chat">
+                    <span class="material-symbols-rounded">delete</span>
+                </button>
+                <button class="icon-button" id="minimize-ai-panel" title="Minimize">
+                    <span class="material-symbols-rounded">keyboard_arrow_right</span>
+                </button>
+            </div>
+        </div>
+        <div class="ai-panel-content" id="ai-chat">
+            <!-- AI chat messages will be displayed here -->
+            <div class="welcome-message">
+                <h3>Welcome to Cosmo</h3>
+                <p>I'm your AI coding assistant. How can I help you today?</p>
+                <div class="quick-actions">
+                    <button class="quick-action-btn">Explain this code</button>
+                    <button class="quick-action-btn">Find bugs</button>
+                    <button class="quick-action-btn">Optimize code</button>
+                    <button class="quick-action-btn">Add documentation</button>
+                </div>
+            </div>
+        </div>
+        <div class="ai-panel-input">
+            <div class="input-wrapper">
+                <textarea id="ai-chat-input" placeholder="Ask Cosmo for help with your code..." rows="1"></textarea>
+                <button id="send-message-btn" class="send-button">
+                    <span class="material-symbols-rounded">send</span>
+                </button>
+            </div>
+            <div class="ai-input-footer">
+                <span class="model-info">Cosmo can make mistakes. Always verify critical code.</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Unsaved changes close confirmation -->
+<div id="dirty-close-modal" class="modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>Unsaved Changes</h2>
+    </div>
+    <div class="modal-body">
+      <p>You have unsaved changes in this file. What would you like to do?</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-primary" data-action="dirty-save">Save</button>
+      <button class="btn" data-action="dirty-dont-save">Don't Save</button>
+      <button class="btn" data-action="dirty-cancel">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Settings Modal -->
+<div id="settings-modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Settings</h2>
+            <button class="close-button" id="close-settings">
+                <span class="material-symbols-rounded">close</span>
+            </button>
+        </div>
+        <div class="settings-tabs">
+            <button class="settings-tab active" data-tab="general">General</button>
+            <button class="settings-tab" data-tab="editor">Editor</button>
+            <button class="settings-tab" data-tab="terminal">Terminal</button>
+            <button class="settings-tab" data-tab="ai">AI Settings</button>
+            <button class="settings-tab" data-tab="extensions">Extensions</button>
+        </div>
+        <div class="settings-content">
+            <!-- Settings content will be loaded here -->
+        </div>
+    </div>
+</div>
+
+<!-- CodeMirror Core -->
+<script src="./js/vendor/codemirror/codemirror.min.js"></script>
+
+<!-- CodeMirror Modes -->
+<script src="./js/vendor/codemirror/mode/javascript.min.js"></script>
+<script src="./js/vendor/codemirror/mode/xml.min.js"></script>
+<script src="./js/vendor/codemirror/mode/css.min.js"></script>
+<script src="./js/vendor/codemirror/mode/htmlmixed.min.js"></script>
+<script src="./js/vendor/codemirror/mode/clike.min.js"></script>
+<script src="./js/vendor/codemirror/mode/python.min.js"></script>
+<script src="./js/vendor/codemirror/mode/ruby.min.js"></script>
+<!-- Remove problematic Rust mode for now -->
+<!-- <script src="./js/vendor/codemirror/mode/rust.min.js"></script> -->
+<script src="./js/vendor/codemirror/mode/go.min.js"></script>
+<script src="./js/vendor/codemirror/mode/php.min.js"></script>
+<script src="./js/vendor/codemirror/mode/shell.min.js"></script>
+<script src="./js/vendor/codemirror/mode/markdown.min.js"></script>
+
+<!-- CodeMirror Addons -->
+<script src="./js/vendor/codemirror/addon/matchbrackets.min.js"></script>
+<script src="./js/vendor/codemirror/addon/comment.min.js"></script>
+<script src="./js/vendor/codemirror/addon/autorefresh.min.js"></script>
+<script src="./js/vendor/codemirror/addon/closebrackets.min.js"></script>
+<script src="./js/vendor/codemirror/addon/closetag.min.js"></script>
+<script src="./js/vendor/codemirror/addon/foldcode.min.js"></script>
+<script src="./js/vendor/codemirror/addon/foldgutter.min.js"></script>
+<script src="./js/vendor/codemirror/addon/brace-fold.min.js"></script>
+<script src="./js/vendor/codemirror/addon/indent-fold.min.js"></script>
+<script src="./js/vendor/codemirror/addon/comment-fold.min.js"></script>
+<script src="./js/vendor/codemirror/addon/show-hint.min.js"></script>
+<script src="./js/vendor/codemirror/addon/javascript-hint.min.js"></script>
+<script src="./js/vendor/codemirror/addon/html-hint.min.js"></script>
+<script src="./js/vendor/codemirror/addon/css-hint.min.js"></script>
+<script src="./js/vendor/codemirror/addon/xml-hint.min.js"></script>
+<script src="./js/vendor/codemirror/addon/anyword-hint.min.js"></script>
+
+<!-- Initialize the application -->
+<script type="module" src="./js/bootstrap.js"></script>
+
+</body>
+</html>

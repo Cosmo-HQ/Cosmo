@@ -1,0 +1,328 @@
+/* Explorer Panel (sidebar + empty/welcome states) */
+
+.file-explorer {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 0;
+}
+
+/* Tree container */
+.file-tree {
+  list-style: none;
+  margin: 0;
+  padding: 0 6px 12px 6px;
+  --explorer-padding-left: 6px; /* keep ~6px gap on hover background */
+  font-size: 13px;
+  color: var(--text-color, #ececf1);
+}
+
+.file-tree-item {
+  padding: 2px 8px 2px 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  height: 24px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  position: relative;
+}
+
+.file-tree-item:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.file-tree-item .icon {
+  margin-right: 6px;
+  width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+}
+
+.file-tree-item .name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* File Explorer "open folder" / quick actions */
+#file-explorer {
+  height: 100%;
+  overflow-y: auto;
+  padding: 8px 0;
+  background-color: var(--sidebar-bg);
+}
+
+.file-explorer-header {
+  padding: 8px 16px;
+  font-weight: 600;
+  border-bottom: 1px solid var(--panel-border);
+  margin-bottom: 8px;
+  color: var(--text-primary);
+  background-color: var(--activity-bar-bg);
+}
+
+.file-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.file-item {
+  display: flex;
+  align-items: center;
+  padding: 6px 16px;
+  cursor: pointer;
+  color: var(--text-primary);
+  transition: background-color 0.2s;
+}
+
+.file-item:hover {
+  background-color: var(--input-bg);
+}
+
+.file-item.directory {
+  font-weight: 500;
+}
+
+.file-item.back {
+  color: var(--accent-color);
+  font-style: italic;
+  border-bottom: 1px solid var(--panel-border);
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+}
+
+.file-icon {
+  margin-right: 8px;
+  width: 20px;
+  text-align: center;
+}
+
+.file-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Empty / loading / error states */
+.file-explorer-loading,
+.file-explorer-empty,
+.file-explorer-error,
+.file-explorer-no-folder {
+  padding: 16px;
+  text-align: center;
+  color: var(--text-muted, #b3b4b9);
+  font-size: 13px;
+}
+
+.file-explorer-empty,
+.file-explorer-no-folder {
+  font-style: italic;
+}
+
+.file-explorer-access {
+  padding: 24px 16px;
+  text-align: center;
+}
+
+.file-explorer-access p {
+  margin-bottom: 16px;
+  color: var(--text-secondary);
+}
+
+.file-explorer-access button {
+  background-color: var(--button-bg);
+  color: var(--button-text);
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.2s;
+}
+
+.file-explorer-access button:hover {
+  background-color: var(--button-hover);
+}
+
+.quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.quick-action-btn {
+  background-color: var(--button-bg);
+  color: var(--button-text);
+  border: none;
+  border-radius: 4px;
+  padding: 6px 12px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.quick-action-btn:hover {
+  background-color: var(--button-hover);
+}
+
+/* Advanced tree row layout (VS Code-like explorer) */
+
+.tree-item {
+  list-style: none;
+}
+
+.tree-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  cursor: default;
+  width: 100%;
+}
+
+.tree-row {
+  position: relative;
+}
+
+.tree-row > * {
+  position: relative;
+  z-index: 3;
+}
+
+/* Extend hover/click area into the left gutter without altering layout */
+.tree-row::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc((var(--indent, 0px) * -1) + calc(var(--explorer-padding-left, 6px) - 6px));
+  right: 0;
+  background: transparent;
+  pointer-events: auto; /* allow :hover when cursor is in the left gutter */
+  z-index: 2; /* above hover bg, below content */
+}
+
+.tree-row:hover::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc((var(--indent, 0px) * -1) + calc(var(--explorer-padding-left, 6px) - 6px));
+  right: 0;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 4px;
+  z-index: 1; /* below guide lines and content */
+}
+
+/* Persistent selected state */
+.tree-row.selected::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc((var(--indent, 0px) * -1) + calc(var(--explorer-padding-left, 6px) - 6px));
+  right: 0;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 4px;
+  z-index: 1;
+}
+
+.tree-row.selected .file-name {
+  color: #ffffff;
+}
+
+.tree-item.file .tree-row {
+  padding-left: 0;
+}
+
+.tree-row .spacer {
+  width: 12px;
+  display: inline-block;
+}
+
+.file-icon {
+  width: 16px;
+  text-align: center;
+  opacity: 0.9;
+}
+
+.file-name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.caret {
+  width: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.9;
+}
+
+.tree-children {
+  list-style: none;
+  margin: 0;
+  padding-left: 18px; /* slightly more indent like IDEs */
+  position: relative;
+}
+
+.tree-children::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 6px;
+  width: 1px;
+  background: var(--border-color, #3a3b45);
+  z-index: 2; /* above hover background, below row content */
+  pointer-events: none;
+}
+
+/* Let hover background bleed to the left beyond tree padding */
+.file-explorer {
+  overflow: visible;
+  position: relative;
+  contain: content;
+}
+
+/* Root folder does not show the left guide line */
+.root-folder > .tree-children::before {
+  display: none;
+}
+
+/* Make folder rows clickable */
+.folder > .tree-row {
+  cursor: pointer;
+}
+
+/* Material Symbols base for file icons */
+.msr.material-symbols-rounded {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+  font-size: 16px;
+  line-height: 16px;
+  width: 16px;
+  height: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* File icon color mapping */
+.fi.default { color: #c5c6cc; }
+.fi.js { color: #f7df1e; }
+.fi.ts { color: #3178c6; }
+.fi.md { color: #42b983; }
+.fi.html { color: #e34f26; }
+.fi.css { color: #2965f1; }
+.fi.json { color: #c8a400; }
+.fi.svg { color: #ffb300; }
+.fi.image { color: #8ab4f8; }

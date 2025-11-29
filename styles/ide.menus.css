@@ -1,0 +1,68 @@
+/* Global Top Menu Bar (File / Edit / View / Help) */
+
+.menu-bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 36px;
+  padding: 0 12px;
+  background: var(--sidebar-color, #24252e);
+  border-bottom: 1px solid var(--border-color, #565869);
+  position: sticky;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 3000; /* above panels */
+}
+
+.menu {
+  position: relative;
+}
+
+.menu-item {
+  background: transparent;
+  border: none;
+  color: var(--text-color, #ececf1);
+  font: inherit;
+  padding: 6px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.menu-item:hover {
+  background: var(--button-secondary, #40414f);
+}
+
+.menu-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 220px;
+  background: var(--panel-bg, #1f2028);
+  border: 1px solid var(--panel-border, #565869);
+  border-radius: 8px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  padding: 6px;
+  display: none;
+  z-index: 2000;
+}
+
+.menu-dropdown.open {
+  display: block;
+}
+
+.menu-command {
+  padding: 6px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.menu-command:hover {
+  background: var(--button-secondary, #40414f);
+}
+
+.menu-separator {
+  height: 1px;
+  background: var(--panel-border, #565869);
+  margin: 6px 4px;
+}

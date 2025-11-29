@@ -1,0 +1,71 @@
+/* IDE Theme Tokens */
+
+:root {
+  /* VS Code Dark Theme Colors */
+  --background: #1e1e1e;
+  --editor-bg: #1e1e1e;
+  --sidebar-bg: #252526;
+  --activity-bar-bg: #333333;
+  --activity-bar-active-bg: #1e1e1e;
+  --activity-bar-active-border: #0078d4;
+  --tab-active-bg: #1e1e1e;
+  --tab-inactive-bg: #2d2d2d;
+  --tab-border: #1e1e1e;
+  --tab-text: #cccccc;
+  --tab-active-text: #ffffff;
+  --status-bar-bg: #0078d4;
+  --status-bar-text: #ffffff;
+  --scrollbar-bg: #3c3c3c;
+  --scrollbar-thumb: #686868;
+  --scrollbar-thumb-hover: #9e9e9e;
+  --panel-bg: #1e1e1e;
+  --panel-border: #474747;
+  --input-bg: #3c3c3c;
+  --input-text: #cccccc;
+  --input-border: #3c3c3c;
+  --button-bg: #0e639c;
+  --button-hover: #1177bb;
+  --button-text: #ffffff;
+  --text-primary: #e0e0e0;
+  --text-secondary: #a0a0a0;
+  --accent-color: #0078d4;
+  --error-color: #f14c4c;
+  --success-color: #6a9955;
+  --warning-color: #d7ba7d;
+  --info-color: #9cdcfe;
+}
+
+/* Light Theme */
+.light-theme {
+  --background: #ffffff;
+  --editor-bg: #ffffff;
+  --sidebar-bg: #f3f3f3;
+  --activity-bar-bg: #e0e0e0;
+  --activity-bar-active-bg: #ffffff;
+  --activity-bar-active-border: #0078d4;
+  --tab-active-bg: #ffffff;
+  --tab-inactive-bg: #e0e0e0;
+  --tab-border: #e0e0e0;
+  --tab-text: #333333;
+  --tab-active-text: #000000;
+  --status-bar-bg: #0078d4;
+  --status-bar-text: #ffffff;
+  --scrollbar-bg: #e0e0e0;
+  --scrollbar-thumb: #b0b0b0;
+  --scrollbar-thumb-hover: #808080;
+  --panel-bg: #f3f3f3;
+  --panel-border: #d0d0d0;
+  --input-bg: #ffffff;
+  --input-text: #333333;
+  --input-border: #d0d0d0;
+  --button-bg: #0078d4;
+  --button-hover: #0062a3;
+  --button-text: #ffffff;
+  --text-primary: #333333;
+  --text-secondary: #666666;
+  --accent-color: #0078d4;
+  --error-color: #e51400;
+  --success-color: #107c10;
+  --warning-color: #f9a825;
+  --info-color: #0078d4;
+}

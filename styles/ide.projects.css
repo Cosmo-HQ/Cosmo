@@ -1,0 +1,106 @@
+/* Projects Screen */
+
+/* Projects main view (non-editor area in editor content) */
+.main-view {
+  display: none; /* shown by showProjectsScreen() */
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+}
+
+.projects-screen {
+  padding: 20px 24px;
+  height: 100%;
+  color: var(--text-color, #ececf1);
+}
+
+.projects-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.projects-title {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.projects-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.projects-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.project-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border: 1px solid var(--border-color, #565869);
+  border-radius: 8px;
+  background: var(--background-color, #1e1e1e);
+}
+
+.project-name {
+  font-weight: 500;
+}
+
+/* Shared project / primary / secondary buttons */
+.project-actions button,
+.projects-actions button,
+.primary-button,
+.secondary-button {
+  font-family: inherit;
+  font-size: 13px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.primary-button {
+  background: var(--button-bg, #4CAF50);
+  color: #fff;
+  border-color: var(--button-bg, #4CAF50);
+}
+
+.primary-button:hover {
+  filter: brightness(1.05);
+}
+
+.secondary-button {
+  background: var(--button-secondary, #40414f);
+  color: var(--text-color, #ececf1);
+  border: 1px solid var(--border-light, #6b6c7b);
+}
+
+.secondary-button:hover {
+  background: var(--button-secondary-hover, #565869);
+}
+
+.project-header {
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border-color, #565869);
+}
+
+.project-breadcrumbs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.project-title {
+  font-weight: 600;
+}
+
+.crumb-sep {
+  color: var(--text-secondary, #b9bbbe);
+}

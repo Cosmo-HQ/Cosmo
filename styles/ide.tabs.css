@@ -1,0 +1,110 @@
+/* Editor Container */
+.editor-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: var(--editor-bg);
+}
+
+/* Editor Tabs */
+.editor-tabs {
+  height: 36px;
+  background-color: var(--tab-inactive-bg);
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--panel-border);
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+.editor-tab {
+  height: 100%;
+  min-width: 160px;
+  max-width: 240px;
+  display: flex;
+  align-items: center;
+  padding: 0 8px 0 16px;
+  background-color: var(--tab-inactive-bg);
+  color: var(--tab-text);
+  border-right: 1px solid var(--tab-border);
+  cursor: pointer;
+  user-select: none;
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+.editor-tab.active {
+  background-color: var(--tab-active-bg);
+  color: var(--tab-active-text);
+  box-shadow: inset 0 -2px var(--accent-color);
+}
+
+.editor-tab .icon {
+  margin-right: 8px;
+  font-size: 14px;
+}
+
+.editor-tab .name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.editor-tab .close {
+  margin-left: 8px;
+  font-size: 16px;
+  border-radius: 2px;
+  padding: 2px;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+/* Show close icon on hover */
+.editor-tab:hover .close {
+  opacity: 0.8;
+}
+
+/* Always show indicator when tab is dirty, even when not hovered */
+.editor-tab .close.dirty {
+  opacity: 0.9;
+  font-variation-settings: 'FILL' 1 !important;
+}
+
+/* Preview (temporary) tab styling */
+.editor-tab.preview .name {
+  font-style: italic;
+  opacity: 0.85;
+}
+
+/* Editor Content */
+.editor-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.editor-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+}
+
+.code-editor {
+  flex: 1;
+  overflow: hidden;
+}
+
+.CodeMirror {
+  height: 100%;
+  font-family: 'Fira Code', 'Fira Mono', monospace;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-primary);
+  background-color: var(--editor-bg);
+}

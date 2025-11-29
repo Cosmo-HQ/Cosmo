@@ -1,0 +1,63 @@
+/* Terminal Panel */
+
+.terminal-container {
+  height: 200px;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--panel-bg);
+  border-top: 1px solid var(--panel-border);
+  transition: height 0.2s ease;
+}
+
+.terminal-container.collapsed {
+  height: 36px;
+}
+
+.terminal-header {
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  background-color: var(--tab-inactive-bg);
+  border-bottom: 1px solid var(--panel-border);
+  cursor: pointer;
+  user-select: none;
+}
+
+.terminal-title {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-secondary);
+}
+
+.terminal-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.terminal-content {
+  flex: 1;
+  padding: 8px 12px;
+  overflow-y: auto;
+  font-family: 'Fira Code', 'Fira Mono', monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-primary);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.terminal-line {
+  margin: 0;
+  padding: 2px 0;
+}
+
+.terminal-input {
+  outline: none;
+  display: inline-block;
+  min-width: 10px;
+  caret-color: var(--text-primary);
+}
